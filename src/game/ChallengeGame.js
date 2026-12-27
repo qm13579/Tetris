@@ -3,6 +3,8 @@ import { randomShape } from './puzzleShapes.js';
 export const BOARD_SIZE = 8;
 export const START_TIME = 60;
 export const TIME_CAP = 99;
+// 倒计时消耗速率：每经过 1 秒真实时间，剩余时间减少 0.6 秒（节奏比原先慢 40%）
+export const TIME_DRAIN_RATE = 0.6;
 
 /**
  * 挑战模式（限时拖放消除）的纯逻辑层。
@@ -173,7 +175,7 @@ export class ChallengeGame {
       const base = lines * 100 + (lines > 1 ? (lines - 1) * 60 : 0);
       const mult = 1 + Math.min(this.combo - 1, 8) * 0.25;
       const clearGain = Math.round(base * mult);
-      const timeGain = Math.round((1.5 + lines * 1.25 + Math.min(this.combo - 1, 5) * 0.3) * 10) / 10;
+      const timeGain = Math.round((2.5 + lines * 1.8 + Math.min(this.combo - 1, 5) * 0.4) * 10) / 10;
       this.score += clearGain;
       this.time = Math.min(TIME_CAP, this.time + timeGain);
       this.linesCleared += lines;
@@ -214,7 +216,7 @@ export class ChallengeGame {
   update(dtSec) {
     if (this.state !== 'playing') return;
     this.elapsed += dtSec;
-    this.time -= dtSec;
+    this.time -= dtSec * TIME_DRAIN_RATE;
     if (this.time <= 0) {
       this.time = 0;
       this.state = 'over';

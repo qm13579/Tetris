@@ -5,7 +5,7 @@ import { drawBlock, drawPanel } from '../ui/draw.js';
 import { makeText, setText, CircleButton, PillButton } from '../ui/widgets.js';
 import { Easing } from '../core/tween.js';
 import { clamp, formatScore, rectContains } from '../core/utils.js';
-import { ChallengeGame, BOARD_SIZE, START_TIME } from '../game/ChallengeGame.js';
+import { ChallengeGame, BOARD_SIZE, TIME_CAP } from '../game/ChallengeGame.js';
 import { PhysicsWorld } from '../physics/PhysicsWorld.js';
 
 function label(parent, str, size, color, x, y, opts = {}) {
@@ -399,7 +399,7 @@ export class ChallengeScene extends BaseScene {
   updateTimer() {
     const t = Math.max(0, this.game.time);
     setText(this.timerText, `剩余时间  ${t.toFixed(1)}s`);
-    const ratio = clamp(t / START_TIME, 0, 1);
+    const ratio = clamp(t / TIME_CAP, 0, 1);
     let color = COLORS.cyan;
     if (t <= 10) color = COLORS.red;
     else if (t <= 20) color = COLORS.amber;
