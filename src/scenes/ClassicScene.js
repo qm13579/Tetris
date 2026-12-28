@@ -229,7 +229,7 @@ export class ClassicScene extends BaseScene {
   buildHeader() {
     const layer = this.panelLayer;
     label(layer, '经典模式', 42, COLORS.text, this.W / 2, this.titleY, { letterSpacing: 3 });
-    const sub = label(layer, 'TETRIS  ·  闯关', 18, COLORS.cyan, this.W / 2, this.subTitleY, { letterSpacing: 3, weight: 'normal' });
+    const sub = label(layer, '流彩方阵  ·  闯关', 18, COLORS.cyan, this.W / 2, this.subTitleY, { letterSpacing: 3, weight: 'normal' });
     sub.alpha = 0.82;
 
     this.backBtn = this.addButton(new CircleButton({

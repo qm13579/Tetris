@@ -1,4 +1,4 @@
-# 霓虹方块 Tetris（微信小游戏 · PixiJS + Matter.js + Vite）
+# 流彩方阵（微信小游戏 · PixiJS + Matter.js + Vite）
 
 一个不依赖任何外部图片、字体、音频资源的俄罗斯方块小游戏：所有界面、方块、图标都用 PixiJS `Graphics` 程序化绘制，音效用 WebAudio 振荡器实时合成，物理碎屑由 Matter.js 驱动。
 
@@ -189,7 +189,7 @@ src/weapp.js  ──▶ import './platform/weappAdapter.js'（安装适配层）
 ## 四、目录结构
 
 ```text
-Tetris/
+流彩方阵/
 ├── index.html                  # Web 入口页面（引入 src/main.js）
 ├── readme.txt                  # 原始需求说明（未改动）
 ├── project.config.json         # 微信开发者工具工程配置（根目录导入用，指向 dist/weapp）

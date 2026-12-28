@@ -200,7 +200,7 @@ export class App {
       if (!this._tickErrorLogged) {
         this._tickErrorLogged = true;
         // eslint-disable-next-line no-console
-        console.error('[Tetris] 帧更新异常:', err);
+        console.error('[流彩方阵] 帧更新异常:', err);
       }
     }
   }

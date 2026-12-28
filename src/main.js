@@ -24,7 +24,7 @@ function boot() {
       /* ignore */
     }
     // eslint-disable-next-line no-console
-    console.error('[Tetris] 启动失败:', err);
+    console.error('[流彩方阵] 启动失败:', err);
     try {
       const el = document.getElementById('loading');
       if (el) el.textContent = '启动失败：' + (err && err.message ? err.message : err);

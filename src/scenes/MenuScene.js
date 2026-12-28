@@ -8,7 +8,7 @@ import { formatScore } from '../core/utils.js';
 import { Easing } from '../core/tween.js';
 
 const TITLE_COLORS = [0x2ee6ff, 0xffcc4d, 0xff5d8f, 0x4ade80, 0xa78bfa, 0xfb923c];
-const TITLE_TEXT = 'TETRIS';
+const TITLE_TEXT = '流彩方阵';
 
 class CardButton extends UIButton {
   constructor({ x, y, w, h, onTap }) {
@@ -54,7 +54,7 @@ export class MenuScene extends BaseScene {
   computeLayout() {
     const W = this.W;
     const H = this.H;
-    this.titleSize = 132;
+    this.titleSize = 112;
     const titleTopPad = 66;
     const gapSub = 92;
     const gapCards = 86;
@@ -77,7 +77,6 @@ export class MenuScene extends BaseScene {
     this.card2Y = this.cardsTop + this.cardH + this.cardGap;
     this.pillsY = this.card2Y + this.cardH + this.pillsGap;
     this.soundBtnY = H - this.bottom - 104;
-    this.hintY = H - this.bottom - 22;
   }
 
   build() {
@@ -118,7 +117,7 @@ export class MenuScene extends BaseScene {
   buildTitle() {
     const letters = TITLE_TEXT.split('');
     const texts = letters.map((ch, i) => makeText(ch, this.titleSize, TITLE_COLORS[i], { ax: 0.5, ay: 0.5 }));
-    const gap = 2;
+    const gap = 6;
     let total = gap * (texts.length - 1);
     for (const t of texts) total += t.width;
     let x = (this.W - total) / 2;
@@ -144,12 +143,12 @@ export class MenuScene extends BaseScene {
       x += t.width + gap;
     }
 
-    const sub = makeText('霓虹方块 · 指尖消除', 26, COLORS.textDim, { ax: 0.5, ay: 0.5, letterSpacing: 5, weight: 'bold' });
+    const sub = makeText('霓彩方块 · 指尖消除', 26, COLORS.textDim, { ax: 0.5, ay: 0.5, letterSpacing: 5, weight: 'bold' });
     sub.x = this.W / 2;
     sub.y = this.subtitleY;
     this.root.addChild(sub);
 
-    const tag = makeText('NEON  BLOCK  PUZZLE', 16, COLORS.cyan, { ax: 0.5, ay: 0.5, letterSpacing: 6 });
+    const tag = makeText('COLOR  BLOCK  PUZZLE', 16, COLORS.cyan, { ax: 0.5, ay: 0.5, letterSpacing: 6 });
     tag.x = this.W / 2;
     tag.y = this.subtitleY + 38;
     tag.alpha = 0.7;
@@ -324,7 +323,7 @@ export class MenuScene extends BaseScene {
     }
   }
 
-  // ---------- 底部：音效 & 提示 ----------
+  // ---------- 底部：音效 ----------
   buildFooter() {
     const btn = new PillButton({
       x: (this.W - 264) / 2,
@@ -339,14 +338,6 @@ export class MenuScene extends BaseScene {
       onTap: () => this.toggleSound(),
     });
     this.soundBtn = this.addButton(btn);
-
-    const hint = this.app.platform.isWeapp
-      ? '拖动方块 · 点击按钮 · 随时开局'
-      : '方向键移动 · ↑/X 旋转 · 空格硬降 · C 暂存 · P 暂停';
-    const hintText = makeText(hint, 17, COLORS.textMute, { ax: 0.5, ay: 0.5, weight: 'normal' });
-    hintText.x = this.W / 2;
-    hintText.y = this.hintY;
-    this.root.addChild(hintText);
   }
 
   toggleSound() {

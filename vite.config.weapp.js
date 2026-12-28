@@ -18,10 +18,10 @@ const GAME_JSON = {
 
 // 生成在 dist/weapp 内的工程配置：可直接把 dist/weapp 目录导入微信开发者工具
 const WEAPP_PROJECT_CONFIG = {
-  description: '霓虹方块 Tetris 微信小游戏（由 npm run build:weapp 自动生成）',
+  description: '流彩方阵 微信小游戏（由 npm run build:weapp 自动生成）',
   compileType: 'game',
   appid: 'wxcf5b7b8fb717feb3',
-  projectname: 'tetris-neon',
+  projectname: 'liucai-fangzhen',
   libVersion: '3.4.0',
   setting: {
     urlCheck: false,
@@ -57,7 +57,7 @@ const WEAPP_PROJECT_CONFIG = {
 
 function writeWeappMeta() {
   return {
-    name: 'tetris-weapp-meta',
+    name: 'liucai-weapp-meta',
     apply: 'build',
     closeBundle() {
       const outDir = path.resolve(__dirname, 'dist/weapp');
@@ -94,7 +94,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 5000,
     lib: {
       entry: path.resolve(__dirname, 'src/weapp.js'),
-      name: 'TetrisWeapp',
+      name: 'LiucaiWeapp',
       formats: ['iife'],
       fileName: () => 'game.js',
     },
