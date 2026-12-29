@@ -126,6 +126,29 @@
     return ok;
   }
 
+  // 部分真机 JS 引擎没有 Intl（或未挂到全局）。PixiJS 在模块求值阶段会读取
+  // `Intl.Segmenter`，而打包降级后的可选链在 Intl 未声明时会直接抛出
+  // ReferenceError: Intl is not defined，因此这里先补一个最小占位对象。
+  try {
+    const hasIntl = typeof Intl !== 'undefined' && Intl;
+    if (!hasIntl) {
+      const intlStub = {};
+      try {
+        Object.defineProperty(intlStub, 'Segmenter', {
+          value: undefined,
+          writable: true,
+          configurable: true,
+          enumerable: false,
+        });
+      } catch (e) {
+        intlStub.Segmenter = undefined;
+      }
+      setGlobal('Intl', intlStub);
+    }
+  } catch (e) {
+    /* ignore */
+  }
+
   if (createdWindow) {
     setProp(win, 'window', win);
     setProp(win, 'self', win);
