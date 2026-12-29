@@ -20,7 +20,7 @@ const GAME_JSON = {
 const WEAPP_PROJECT_CONFIG = {
   description: '流彩方阵 微信小游戏（由 npm run build:weapp 自动生成）',
   compileType: 'game',
-  appid: 'wxcf5b7b8fb717feb3',
+  appid: 'wx9c5c6c63f29e683e',
   projectname: 'liucai-fangzhen',
   libVersion: '3.4.0',
   setting: {

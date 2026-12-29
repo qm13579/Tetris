@@ -1,7 +1,7 @@
 {
   "description": "流彩方阵 微信小游戏（npm run build:weapp 后导入本目录或 dist/weapp）",
   "compileType": "game",
-  "appid": "wxcf5b7b8fb717feb3",
+  "appid": "wx9c5c6c63f29e683e",
   "projectname": "liucai-fangzhen",
   "libVersion": "3.4.0",
   "miniprogramRoot": "dist/weapp/",

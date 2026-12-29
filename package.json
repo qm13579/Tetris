@@ -1,6 +1,6 @@
 {
   "name": "liucai-fangzhen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "流彩方阵：基于 PixiJS + Matter.js + Vite 的微信小游戏（同时支持本机网页调试）",
   "type": "module",
